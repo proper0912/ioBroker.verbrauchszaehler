@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "verbrauchszaehler",
-    "version": "0.0.16",
+    "version": "0.0.17",
     "news": {
+      "0.0.17": {
+        "en": "(proper0912) Add a water tolerance in litres for small reading jumps from optical meter readers; keep the baseline instead of losing the day.",
+        "de": "(proper0912) Toleranz in Litern für kleine Messsprünge optischer Zählerleser ergänzt; die Basis bleibt erhalten, statt den Tag zu verlieren."
+      },
       "0.0.16": {
         "en": "(proper0912) Add water counter/tank level selection with refill handling and safe baseline reset on mode changes.",
         "de": "(proper0912) Auswahl zwischen Wasser-Gesamtzähler und Tankfüllstand mit Nachfüllerkennung und neuer Berechnungsbasis bei Messartwechsel ergänzt."
@@ -209,6 +213,7 @@
     "triggerID": "",
     "medium": "",
     "waterMode": "counter",
+    "tolerance": 0,
     "unit": "",
     "convert": false,
     "convertunit": "",

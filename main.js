@@ -11,6 +11,8 @@ function startAdapter(options = {}) {
 			try {
 				if (adapter.config.medium === "water" && adapter.config.waterMode
 					&& !["counter", "level"].includes(adapter.config.waterMode)) throw new Error("Select water counter or level mode");
+				const tolerance = Number(adapter.config.tolerance || 0);
+				if (!Number.isFinite(tolerance) || tolerance < 0) throw new Error("Configure a water tolerance of zero or more litres");
 				if (!adapter.config.triggerID || !["oil", "water"].includes(adapter.config.medium)) {
 					throw new Error("Configure a triggerID and the medium oil or water");
 				}
@@ -258,8 +260,13 @@ async function main(adapter) {
 		adapter.log.info("Consumption baseline initialized; the first daily consumption is calculated after the next calendar day begins.");
 		writes.push([`${calcPath(config, year)}.dayLastValue`, source.val], [markerPath, key]);
 	} else if (!processed || processed < key) {
-		writes.push(...await calcValue(adapter, yesterday, baseline.val, source.val));
-		writes.push([`${calcPath(config, year)}.dayLastValue`, source.val], [markerPath, key]);
+		// Optical meter readers can jump back a few litres; keep the baseline so the dip is not counted twice later.
+		const jump = Number((waterMode === "level" ? source.val - baseline.val : baseline.val - source.val).toFixed(9));
+		const tolerance = config.medium === "water" ? Number(config.tolerance || 0) / (config.unit === "m³" ? 1000 : 1) : 0;
+		const reading = jump > 0 && jump <= tolerance ? baseline.val : source.val;
+		if (reading !== source.val) adapter.log.info(`Water reading jump of ${jump} ${config.unit} is within the tolerance; keeping the baseline.`);
+		writes.push(...await calcValue(adapter, yesterday, baseline.val, reading));
+		writes.push([`${calcPath(config, year)}.dayLastValue`, reading], [markerPath, key]);
 	} else {
 		// Carry the baseline into the new year even when the previous day was already processed.
 		if (previousYear !== year) writes.push([`${calcPath(config, year)}.dayLastValue`, baseline.val]);
