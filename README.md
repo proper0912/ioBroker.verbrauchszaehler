@@ -137,6 +137,8 @@ and the physical tank sensor still need a manual check before deployment.
   ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+
+### 0.0.17 (2026-12-04)
 * (proper0912) Add a water tolerance in litres for small reading jumps from optical meter readers: keep the baseline and count zero instead of resetting and losing the day.
 
 ### 0.0.16 (2026-11-05)
