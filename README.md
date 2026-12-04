@@ -105,6 +105,15 @@ Auch beim Wechsel der Messart wird zunächst eine neue Basis gesetzt;
 für das überbrückte Intervall wird kein Verbrauch erfunden. Gespeicherte
 Verbrauchswerte bleiben erhalten. `water.calc.mode` nicht manuell ändern.
 
+Optische Zählerleser wie AI-on-the-edge liefern gelegentlich kurz einen zu niedrigen
+Gesamtzählerstand (beziehungsweise einen zu hohen Füllstand). Mit **Toleranz für
+Messsprünge** in Litern werden solche Rücksprünge bis zu diesem Wert ignoriert:
+Der Tag zählt 0 L, die bisherige Basis bleibt erhalten, und der Verbrauch wird beim
+nächsten höheren Messwert nachgeholt. Größere Rücksprünge gelten weiterhin als
+Zählerwechsel beziehungsweise Nachfüllung. Standard ist 0 (keine Toleranz).
+Am Messgerät selbst zusätzlich negative Raten verbieten (AI-on-the-edge:
+`AllowNegativeRates` aus) und eine maximale Rate setzen.
+
 ### Development checks
 
 Install the locked dependencies with `npm ci`, then run `npm test`.
@@ -128,6 +137,7 @@ and the physical tank sensor still need a manual check before deployment.
   ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (proper0912) Add a water tolerance in litres for small reading jumps from optical meter readers: keep the baseline and count zero instead of resetting and losing the day.
 
 ### 0.0.16 (2026-11-05)
 * (proper0912) Add a water measurement setting for increasing cumulative consumption meters or decreasing tank levels; preserve the counter default for existing instances.

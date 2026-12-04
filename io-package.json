@@ -209,6 +209,7 @@
     "triggerID": "",
     "medium": "",
     "waterMode": "counter",
+    "tolerance": 0,
     "unit": "",
     "convert": false,
     "convertunit": "",
