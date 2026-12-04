@@ -283,53 +283,8 @@ async function main(adapter) {
 
 
 function oilConsumption(a, b) {
-	let c = 0;
-	if ( a > b ) {
-		c = Math.abs(a - b);
-		if ( c < 600) {
-			b = (b + 500);
-		} else if ( c < 1100 ) {
-			b = (b + 1000);
-		} else if ( c < 1600 ){
-			b = (b + 1500);
-		} else if ( c < 2100 ){
-			b = (b + 2000);
-		} else if ( c < 2600 ){
-			b = (b + 2500);
-		} else if ( c < 3100 ){
-			b = (b + 3000);
-		} else if ( c < 3600 ){
-			b = (b + 3500);
-		} else if ( c < 4100 ){
-			b = (b + 4000);
-		} else if ( c < 4600 ){
-			b = (b + 4500);
-		} else if ( c < 5100 ){
-			b = (b + 5000);
-		} else if ( c < 5600 ){
-			b = (b + 5500);
-		} else if ( c < 6100 ){
-			b = (b + 6000);
-		} else if ( c < 6600 ){
-			b = (b + 6500);
-		} else if ( c < 7100 ){
-			b = (b + 7000);
-		} else if ( c < 7600 ){
-			b = (b + 7500);
-		} else if ( c < 8100 ){
-			b = (b + 8000);
-		} else if ( c < 8600 ){
-			b = (b + 8500);
-		} else if ( c < 9100 ){
-			b = (b + 9000);
-		} else if ( c < 9600 ){
-			b = (b + 9500);
-		} else if ( c < 10100 ){
-			b = (b + 10000);
-		} else if ( c < 10600 ){
-			b = (b + 10500);
-		}
-	}
+	// Rises are refills, rounded up to the next 500-litre step (+100 L slack) up to 10500 L.
+	if (a > b && a - b < 10600) b += 500 * Math.max(1, Math.floor((a - b - 100) / 500) + 1);
 	return Math.abs(a - b);
 }
 

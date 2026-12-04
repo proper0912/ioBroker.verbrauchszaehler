@@ -5,7 +5,6 @@
 [![Downloads](https://img.shields.io/npm/dm/iobroker.verbrauchszaehler.svg)](https://www.npmjs.com/package/iobroker.verbrauchszaehler)
 ![Number of Installations](https://iobroker.live/badges/verbrauchszaehler-installed.svg)
 ![Current version in stable repository](https://iobroker.live/badges/verbrauchszaehler-stable.svg)
-[![Build Status](https://app.travis-ci.com/proper0912/ioBroker.verbrauchszaehler.svg?branch=master)](https://app.travis-ci.com/proper0912/ioBroker.verbrauchszaehler)
 
 [![NPM](https://nodei.co/npm/iobroker.verbrauchszaehler.png?downloads=true)](https://nodei.co/npm/iobroker.verbrauchszaehler/)
 
@@ -137,6 +136,7 @@ and the physical tank sensor still need a manual check before deployment.
   ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (proper0912) Remove unused code and dependencies: the unbuilt React admin, commented-out admin tabs, finished planning notes, Travis CI and TypeScript configuration, and unused runtime and test packages; simplify the oil refill calculation without changing its results.
 
 ### 0.0.17 (2026-12-04)
 * (proper0912) Add a water tolerance in litres for small reading jumps from optical meter readers: keep the baseline and count zero instead of resetting and losing the day.

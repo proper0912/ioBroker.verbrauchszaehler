@@ -10,7 +10,7 @@
 	],
 	"overrides": [
 		{
-			"files": ["admin/**/*.js", "admin/**/*.jsx"],
+			"files": ["admin/**/*.js"],
 			"env": { "browser": true, "node": false, "mocha": false }
 		},
 		{
@@ -20,13 +20,6 @@
 		{
 			"files": ["admin/words.js"],
 			"rules": { "indent": ["error", 2] }
-		},
-		{
-			"files": ["admin/src/**/*.jsx"],
-			"extends": ["plugin:react/recommended"],
-			"parserOptions": { "sourceType": "module" },
-			"settings": { "react": { "version": "detect" } },
-			"globals": { "require": "readonly" }
 		}
 	],
 	"rules": {
@@ -55,9 +48,6 @@
 		]
 	},
 	"parserOptions": {
-		"ecmaVersion": 2018,
-		"ecmaFeatures": {
-			"jsx": true
-		}
+		"ecmaVersion": 2018
 	}
 }
