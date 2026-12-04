@@ -87,14 +87,18 @@ describe("consumption adapter", () => {
 		await run(new Date(2026, 10, 4, 0, 5), 647);
 		assert.equal(states.get("water.statistic.AverageDay").val, 76.9);
 		assert.equal(states.get("water.statistic.AverageTwoDays").val, 38.45);
-		await run(new Date(2026, 10, 5, 0, 5), 646);
+		// 647 - 646.8 is 0.20000000000004547 in floating point; exactly 200 L must stay within the tolerance.
+		await run(new Date(2026, 10, 5, 0, 5), 646.8);
+		assert.equal(states.get("water.statistic.AverageDay").val, 0);
+		assert.equal(states.get("water.2026.calc.dayLastValue").val, 647000);
+		await run(new Date(2026, 10, 6, 0, 5), 646);
 		assert.equal(states.get("water.statistic.AverageDay").val, null);
 		assert.equal(adapter.log.warn.callCount, 1);
 		adapter.config.waterMode = "level";
-		await run(new Date(2026, 10, 6, 0, 5), 645.9);
-		await run(new Date(2026, 10, 7, 0, 5), 646.05);
+		await run(new Date(2026, 10, 7, 0, 5), 645.9);
+		await run(new Date(2026, 10, 8, 0, 5), 646.05);
 		assert.equal(states.get("water.statistic.AverageDay").val, 0);
-		await run(new Date(2026, 10, 8, 0, 5), 645.8);
+		await run(new Date(2026, 10, 9, 0, 5), 645.8);
 		assert.equal(states.get("water.statistic.AverageDay").val, 100);
 		assert.equal(adapter.log.error.callCount, 0);
 	});

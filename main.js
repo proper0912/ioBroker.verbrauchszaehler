@@ -261,7 +261,7 @@ async function main(adapter) {
 		writes.push([`${calcPath(config, year)}.dayLastValue`, source.val], [markerPath, key]);
 	} else if (!processed || processed < key) {
 		// Optical meter readers can jump back a few litres; keep the baseline so the dip is not counted twice later.
-		const jump = waterMode === "level" ? source.val - baseline.val : baseline.val - source.val;
+		const jump = Number((waterMode === "level" ? source.val - baseline.val : baseline.val - source.val).toFixed(9));
 		const tolerance = config.medium === "water" ? Number(config.tolerance || 0) / (config.unit === "m³" ? 1000 : 1) : 0;
 		const reading = jump > 0 && jump <= tolerance ? baseline.val : source.val;
 		if (reading !== source.val) adapter.log.info(`Water reading jump of ${jump} ${config.unit} is within the tolerance; keeping the baseline.`);
