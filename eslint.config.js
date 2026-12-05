@@ -30,6 +30,13 @@ module.exports = [
 		languageOptions: { globals: { $: "readonly", M: "readonly", socket: "readonly", _: "readonly" } },
 	},
 	{
+		files: ["widgets/**/*.js"],
+		languageOptions: {
+			sourceType: "script",
+			globals: { ...globals.browser, vis: "readonly", $: "readonly", systemDictionary: "readonly", systemLang: "readonly", _: "readonly", module: "readonly" },
+		},
+	},
+	{
 		files: ["admin/words.js"],
 		rules: { "indent": ["error", 2] },
 	},

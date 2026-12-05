@@ -57,7 +57,7 @@
     "release-minor": "release-script minor --yes",
     "release-patch": "release-script patch --yes",
     "test": "npm run test:js && npm run test:package",
-    "test:js": "mocha main.test.js",
+    "test:js": "mocha main.test.js widget.test.js",
     "test:package": "mocha test/package.test.js --exit",
     "translate": "translate-adapter"
   },
