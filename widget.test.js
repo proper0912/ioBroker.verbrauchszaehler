@@ -1,5 +1,7 @@
 "use strict";
 
+process.env.TZ = "Europe/Berlin";
+
 const assert = require("assert");
 const d = require("./widgets/verbrauchszaehler/js/dates.js");
 
