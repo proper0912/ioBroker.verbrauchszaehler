@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "verbrauchszaehler",
-    "version": "0.0.18",
+    "version": "0.0.19",
     "news": {
+      "0.0.19": {
+        "en": "(proper0912) Add a Vis 1 widget \"Verbrauch\" with key figures, the last seven days and a monthly comparison with the previous year in percent.",
+        "de": "(proper0912) Vis-1-Widget \"Verbrauch\" mit Kennzahlen, den letzten sieben Tagen und einem Monatsvergleich zum Vorjahr in Prozent."
+      },
       "0.0.18": {
         "en": "(proper0912) Require Node.js 20 or newer; update development tools to fix all Dependabot alerts; remove unused code and dependencies without changing calculations.",
         "de": "(proper0912) Node.js 20 oder neuer erforderlich; Entwicklungswerkzeuge aktualisiert, alle Dependabot-Meldungen behoben; ungenutzter Code und Abhängigkeiten entfernt, Berechnungen unverändert."

@@ -125,10 +125,10 @@ und zeigt das Set in der Widget-Palette. Einstellungen:
 
 Oben stehen Zähler- beziehungsweise Füllstand, Vortagesverbrauch sowie die
 Durchschnitte über zwei und sieben Tage. Die Ansicht **7 Tage** zeigt die letzten
-sieben abgeschlossenen Tage und benötigt die Wochenauswertung; ohne sie erscheint
+sieben abgeschlossenen Tage mit Wochentag und Datum, rechts steht gestern. Sie benötigt die Wochenauswertung; ohne sie erscheint
 der Hinweis „Wochenauswertung aktivieren“. Die Ansicht **Monate** vergleicht jeden
-Monat des laufenden Jahres mit dem Vorjahr (hell = Vorjahr, kräftig = laufendes Jahr)
-und benötigt die Monatsauswertung; ohne sie fehlt der Umschalter. Der laufende Monat
+Monat des laufenden Jahres mit dem Vorjahr (hell = Vorjahr, kräftig = laufendes Jahr);
+unter dem Monat steht der Verbrauch des laufenden Jahres. Sie benötigt die Monatsauswertung; ohne sie fehlt der Umschalter. Der laufende Monat
 wird mit denselben Tagen des Vorjahres verglichen. Die Prozentangaben benötigen
 zusätzlich die Tagesauswertung, denn nur dann schreibt der Adapter die Tageswerte
 `month.<Monat>.<Tag>.dayValue`; ohne sie bleibt jede Prozentangabe „–“.
@@ -147,7 +147,6 @@ and the physical tank sensor still need a manual check before deployment.
 
 ### **Work in Progress**
 * (proper0912) Adjust readme text with instructions in German and English
-* (proper0912) add a widget for displaying statistics
 
 ## Changelog
 
@@ -155,6 +154,9 @@ and the physical tank sensor still need a manual check before deployment.
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 0.0.19 (2026-12-05)
+* (proper0912) Add the Vis 1 widget "Verbrauch" for oil and water instances: tank level or meter reading, yesterday, 2- and 7-day averages, bars for the last seven days with their dates, and a monthly view with the stored month values and the change against the previous year in percent. A percentage is only shown when every compared day of both years has a value. The widget updates live.
+
 ### 0.0.18 (2026-12-05)
 * (proper0912) Require Node.js 20 or newer. Update the development tools (mocha 12, ESLint 10 with flat config, adapter-dev 1.5) and pin patched glob, minimatch and rimraf versions, fixing all Dependabot alerts; CI now tests Node.js 20, 22 and 24. The adapter runtime dependency is unchanged.
 * (proper0912) Remove unused code and dependencies: the unbuilt React admin, commented-out admin tabs, finished planning notes, Travis CI and TypeScript configuration, and unused runtime and test packages; simplify the oil refill calculation without changing its results.
