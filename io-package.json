@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "verbrauchszaehler",
-    "version": "0.0.19",
+    "version": "0.0.20",
     "news": {
+      "0.0.20": {
+        "en": "(proper0912) Vis widget: on the first day after a month ends, compare the full month with the previous year (fixes February after a leap year).",
+        "de": "(proper0912) Vis-Widget: Am ersten Tag nach Monatsende wird der ganze Monat mit dem Vorjahr verglichen (behebt den Februar nach einem Schaltjahr)."
+      },
       "0.0.19": {
         "en": "(proper0912) Add a Vis 1 widget \"Verbrauch\" with key figures, the last seven days and a monthly comparison with the previous year in percent.",
         "de": "(proper0912) Vis-1-Widget \"Verbrauch\" mit Kennzahlen, den letzten sieben Tagen und einem Monatsvergleich zum Vorjahr in Prozent."

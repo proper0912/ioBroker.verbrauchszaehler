@@ -71,8 +71,8 @@
 			const prev = num(`${prefix}.${year - 1}.month.${m}.monthValue`);
 			let pct = null;
 			if (m <= last) {
-				// Completed months: every day of each year's own month (sum() caps at its length).
-				const end = m === last ? yesterday.getDate() : 31;
+				// Completed months, including one that ended yesterday: every day of each year's own month (sum() caps at its length).
+				const end = m === last && yesterday.getDate() < monthLength(year, m) ? yesterday.getDate() : 31;
 				const curSum = sum(year, m, end);
 				const prevSum = sum(year - 1, m, end);
 				if (curSum !== null && prevSum !== null && prevSum > 0) {

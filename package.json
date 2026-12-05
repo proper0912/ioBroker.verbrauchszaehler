@@ -1,6 +1,6 @@
 {
   "name": "iobroker.verbrauchszaehler",
-  "version": "0.0.19",
+  "version": "0.0.20",
   "description": "Verbrauchzähler für Öl und Wasser",
   "author": {
     "name": "Florian Peter",

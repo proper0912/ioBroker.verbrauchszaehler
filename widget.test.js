@@ -102,6 +102,15 @@ describe("dates", () => {
 			assert.strictEqual(run(new Date(2029, 3, 5), map).months[1].pct, -3);
 		});
 
+		it("treats February as complete on March 1 after a leap year", () => {
+			const map = {};
+			fill(map, 2029, 2, 1, 28, 1);
+			fill(map, 2028, 2, 1, 29, 1);
+			assert.strictEqual(run(new Date(2029, 2, 1), map).months[1].pct, -3);
+			map[dayKey(2028, 2, 29)] = null;
+			assert.strictEqual(run(new Date(2029, 2, 1), map).months[1].pct, null);
+		});
+
 		it("exposes monthValue for bars and null for future months", () => {
 			const map = { "p.2026.month.3.monthValue": 7, "p.2025.month.3.monthValue": -1, "p.2025.month.12.monthValue": 9 };
 			const r = run(new Date(2026, 5, 5), map);

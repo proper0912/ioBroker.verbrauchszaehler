@@ -154,6 +154,9 @@ and the physical tank sensor still need a manual check before deployment.
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 0.0.20 (2026-12-05)
+* (proper0912) Vis widget: on the first day after a month ends, the monthly view compares the full month with the previous year. Before, on March 1 after a leap year February was compared only up to the 28th, so the previous year's February 29 was left out.
+
 ### 0.0.19 (2026-12-05)
 * (proper0912) Add the Vis 1 widget "Verbrauch" for oil and water instances: tank level or meter reading, yesterday, 2- and 7-day averages, bars for the last seven days with their dates, and a monthly view with the stored month values and the change against the previous year in percent. A percentage is only shown when every compared day of both years has a value. The widget updates live.
 
