@@ -124,9 +124,7 @@ and the physical tank sensor still need a manual check before deployment.
 
 
 ### **Work in Progress**
-####  0.0.10  (2023-01 2023-12)
 * (proper0912) Adjust readme text with instructions in German and English
-* (proper0912) Integrated water consumption 
 * (proper0912) add a widget for displaying statistics
 
 ## Changelog
