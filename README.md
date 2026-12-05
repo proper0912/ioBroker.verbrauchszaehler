@@ -113,6 +113,26 @@ Zählerwechsel beziehungsweise Nachfüllung. Standard ist 0 (keine Toleranz).
 Am Messgerät selbst zusätzlich negative Raten verbieten (AI-on-the-edge:
 `AllowNegativeRates` aus) und eine maximale Rate setzen.
 
+### Vis-Widget
+
+Für Vis 1 bringt der Adapter das Widget **Verbrauch** im Widget-Set
+`verbrauchszaehler` mit. Nach der Installation oder einem Update startet Vis neu
+und zeigt das Set in der Widget-Palette. Einstellungen:
+
+- **Instanz**: zum Beispiel `verbrauchszaehler.0`.
+- **Medium**: Öl oder Wasser, passend zur Instanz.
+- **Balkenfarbe**: leer lassen für Orange (Öl) beziehungsweise Blau (Wasser).
+
+Oben stehen Zähler- beziehungsweise Füllstand, Vortagesverbrauch sowie die
+Durchschnitte über zwei und sieben Tage. Die Ansicht **7 Tage** zeigt die letzten
+sieben abgeschlossenen Tage und benötigt die Wochenauswertung; ohne sie erscheint
+der Hinweis „Wochenauswertung aktivieren“. Die Ansicht **Monate** vergleicht jeden
+Monat des laufenden Jahres mit dem Vorjahr (hell = Vorjahr, kräftig = laufendes Jahr)
+und benötigt die Monatsauswertung; ohne sie fehlt der Umschalter. Der laufende Monat
+wird mit denselben Tagen des Vorjahres verglichen. „–“ bedeutet unbekannt: Der Wert
+fehlt (`null`), oder für eine Prozentangabe fehlt mindestens ein Tageswert beider
+Jahre beziehungsweise der Vorjahreswert ist 0.
+
 ### Development checks
 
 Install the locked dependencies with `npm ci`, then run `npm test`.

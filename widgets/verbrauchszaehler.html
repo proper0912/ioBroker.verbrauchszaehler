@@ -1,0 +1,17 @@
+<link rel="stylesheet" type="text/css" href="widgets/verbrauchszaehler/css/style.css" />
+<script type="text/javascript" src="widgets/verbrauchszaehler/js/dates.js"></script>
+<script type="text/javascript" src="widgets/verbrauchszaehler/js/verbrauchszaehler.js"></script>
+
+<script id="tplVerbrauchszaehlerStats"
+        type="text/ejs"
+        class="vis-tpl"
+        data-vis-set="verbrauchszaehler"
+        data-vis-name="Verbrauch"
+        data-vis-update-style="true"
+        data-vis-attrs="instance[verbrauchszaehler.0];medium[oil]/select,oil,water;barColor/color;">
+    <div class="vis-widget <%== this.data.attr('class') %>" style="width: 320px; height: 240px;" id="<%= this.data.attr('wid') %>">
+        <div class="vis-widget-body">
+            <% vis.binds.verbrauchszaehler.stats(this.data.attr('wid'), this.view, this.data, this.style); %>
+        </div>
+    </div>
+</script>

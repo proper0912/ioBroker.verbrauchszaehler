@@ -48,7 +48,8 @@
     "admin/",
     "io-package.json",
     "LICENSE",
-    "main.js"
+    "main.js",
+    "widgets/"
   ],
   "scripts": {
     "lint": "eslint .",

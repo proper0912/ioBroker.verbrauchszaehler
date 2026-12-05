@@ -1,0 +1,19 @@
+.vbz { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; padding: 6px; font-size: 12px; }
+.vbz-head { display: flex; justify-content: space-between; align-items: center; }
+.vbz-title { font-size: 15px; font-weight: 600; }
+.vbz small, .vbz-legend, .vbz-hint { font-size: 10px; font-weight: normal; opacity: 0.6; }
+.vbz-toggle button { padding: 2px 8px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; opacity: 0.6; cursor: pointer; }
+.vbz-toggle button:first-child { border-radius: 4px 0 0 4px; }
+.vbz-toggle button:last-child { border-left: none; border-radius: 0 4px 4px 0; }
+.vbz-toggle .vbz-on { background: rgba(127, 127, 127, 0.25); opacity: 1; }
+.vbz-figures { display: flex; justify-content: space-between; margin: 8px 0 4px; }
+.vbz-figures small { display: block; }
+.vbz-figures b { font-size: 14px; }
+.vbz-chart { flex: 1; min-height: 0; }
+.vbz-chart svg { display: block; }
+.vbz-hint { padding-top: 30px; text-align: center; }
+.vbz-legend { text-align: center; }
+.vbz text { fill: currentColor; font-size: 10px; text-anchor: middle; }
+.vbz text.vbz-muted { opacity: 0.6; }
+.vbz text.vbz-up { fill: #e5484d; }
+.vbz text.vbz-down { fill: #30a46c; }
