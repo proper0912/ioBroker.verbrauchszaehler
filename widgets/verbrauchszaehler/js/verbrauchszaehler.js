@@ -33,9 +33,9 @@
 		return p > 0 ? { top: `+${p}%`, cls: "vbz-up" } : p < 0 ? { top: `−${-p}%`, cls: "vbz-down" } : { top: "0%" };
 	}
 
-	// Groups of bars, a label above the tallest bar and one below the group; a null bar leaves a gap.
+	// Groups of bars, a label above the tallest bar and one or two below the group; a null bar leaves a gap.
 	function chart(w, h, groups, color) {
-		const base = h - 14;
+		const base = h - (groups[0].sub ? 26 : 14);
 		const plot = Math.max(0, base - 14);
 		const max = Math.max(...groups.map(g => Math.max(0, ...g.bars.map(b => b.v || 0)))) || 1;
 		const gw = w / groups.length;
@@ -53,7 +53,10 @@
 			});
 			const cx = i * gw + gw / 2;
 			svg += `<text x="${cx}" y="${top - 3}" class="${g.cls || ""}">${g.top}</text>`;
-			svg += `<text x="${cx}" y="${h - 3}" class="vbz-muted">${esc(g.label)}</text>`;
+			svg += `<text x="${cx}" y="${base + 11}" class="vbz-muted">${esc(g.label)}</text>`;
+			if (g.sub) {
+				svg += `<text x="${cx}" y="${h - 3}" class="vbz-muted">${esc(g.sub)}</text>`;
+			}
 		});
 		return `<svg width="${w}" height="${h}" fill="${esc(color)}">${svg}</svg>`;
 	}
@@ -105,6 +108,7 @@
 						bars: [{ v: d.v, o: 1 }],
 						top: fmt(d.v),
 						label: d.date.toLocaleDateString(systemLang, { weekday: "short" }),
+						sub: d.date.toLocaleDateString(systemLang, { day: "2-digit", month: "2-digit" }),
 					})), color));
 				}
 			}
