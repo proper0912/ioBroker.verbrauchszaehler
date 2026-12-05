@@ -35,7 +35,7 @@
 
 	// Groups of bars, a label above the tallest bar and one or two below the group; a null bar leaves a gap.
 	function chart(w, h, groups, color) {
-		const base = h - (groups[0].sub ? 26 : 14);
+		const base = h - (groups.some(g => g.sub) ? 26 : 14);
 		const plot = Math.max(0, base - 14);
 		const max = Math.max(...groups.map(g => Math.max(0, ...g.bars.map(b => b.v || 0)))) || 1;
 		const gw = w / groups.length;
@@ -100,6 +100,7 @@
 					$chart.html(chart(w, h, m.cmp.months.map((c, i) => Object.assign({
 						bars: i > lastMonth ? [] : [{ v: c.prev, o: 0.35 }, { v: c.cur, o: 1 }],
 						label: new Date(2000, i, 1).toLocaleDateString(systemLang, { month: "narrow" }),
+						sub: i > lastMonth ? "" : fmt(c.cur),
 					}, i > lastMonth ? { top: "" } : pct(c.pct))), color));
 				} else if (m.noWeek) {
 					$chart.html(`<div class="vbz-hint">${_("vbzWeekHint")}</div>`);
