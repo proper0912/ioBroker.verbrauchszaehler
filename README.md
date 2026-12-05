@@ -129,9 +129,11 @@ sieben abgeschlossenen Tage und benötigt die Wochenauswertung; ohne sie erschei
 der Hinweis „Wochenauswertung aktivieren“. Die Ansicht **Monate** vergleicht jeden
 Monat des laufenden Jahres mit dem Vorjahr (hell = Vorjahr, kräftig = laufendes Jahr)
 und benötigt die Monatsauswertung; ohne sie fehlt der Umschalter. Der laufende Monat
-wird mit denselben Tagen des Vorjahres verglichen. „–“ bedeutet unbekannt: Der Wert
-fehlt (`null`), oder für eine Prozentangabe fehlt mindestens ein Tageswert beider
-Jahre beziehungsweise der Vorjahreswert ist 0.
+wird mit denselben Tagen des Vorjahres verglichen. Die Prozentangaben benötigen
+zusätzlich die Tagesauswertung, denn nur dann schreibt der Adapter die Tageswerte
+`month.<Monat>.<Tag>.dayValue`; ohne sie bleibt jede Prozentangabe „–“.
+„–“ bedeutet unbekannt: Der Wert fehlt (`null`), oder für eine Prozentangabe fehlt
+mindestens ein Tageswert beider Jahre beziehungsweise der Vorjahreswert ist 0.
 
 ### Development checks
 

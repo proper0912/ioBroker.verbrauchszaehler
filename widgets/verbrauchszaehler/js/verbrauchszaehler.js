@@ -18,6 +18,7 @@
 		vbzAvg2: { en: "Ø 2 days", de: "Ø 2 Tage" },
 		vbzAvg7: { en: "Ø 7 days", de: "Ø 7 Tage" },
 		vbzWeekHint: { en: "Enable week evaluation", de: "Wochenauswertung aktivieren" },
+		vbzNoData: { en: "Data unavailable", de: "Daten nicht verfügbar" },
 		vbzLegend: { en: "light = %s · strong = %s · % = change vs. previous year", de: "hell = %s · kräftig = %s · % = Veränderung zum Vorjahr" },
 	});
 
@@ -35,7 +36,7 @@
 	// Groups of bars, a label above the tallest bar and one below the group; a null bar leaves a gap.
 	function chart(w, h, groups, color) {
 		const base = h - 14;
-		const plot = base - 14;
+		const plot = Math.max(0, base - 14);
 		const max = Math.max(...groups.map(g => Math.max(0, ...g.bars.map(b => b.v || 0)))) || 1;
 		const gw = w / groups.length;
 		const bw = (gw * 0.7) / groups[0].bars.length;
@@ -129,13 +130,22 @@
 
 			// Everything is reloaded on any change, so "yesterday" is always recomputed.
 			function load() {
+				if (!document.body.contains($div[0])) {
+					return;
+				}
 				const today = new Date();
 				const days = D.lastDays(today);
 				const dayIds = days.map(d => D.dayId(prefix, d));
 				const liveIds = [`${prefix}.instanceValue`, `${prefix}.statistic.AverageDay`, `${prefix}.statistic.AverageTwoDays`, `${prefix}.statistic.AverageSevenDays`, dayIds[6]];
 				const monthIds = D.monthIds(prefix, today);
 				vis.conn.getStates(liveIds.concat(dayIds.slice(0, 6), monthIds), (err, states) => {
-					if (err || !document.body.contains($div[0])) {
+					if (!document.body.contains($div[0])) {
+						return;
+					}
+					if (err) {
+						$body.html(`<div class="vbz vbz-hint">${_("vbzNoData")}</div>`);
+						clearTimeout(timer);
+						timer = setTimeout(load, 60000);
 						return;
 					}
 					const val = id => (states[id] ? states[id].val : undefined);
