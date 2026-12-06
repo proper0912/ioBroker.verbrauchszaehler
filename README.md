@@ -44,7 +44,15 @@ von tatsächlich berechneten Nullverbräuchen unterschieden werden.
 
 Statistiken benötigen eine vollständige Folge von einem, zwei beziehungsweise
 sieben Tagen. Fehlende Werte ergeben `null`; ein bekannter Verbrauch von null
-Litern zählt mit. Die bestehenden Nachfüllschwellen bleiben unverändert.
+Litern zählt mit.
+
+Steigt der Öltankfüllstand, gilt das als Nachfüllung: Der neue Stand wird zur
+Basis, der betroffene Tag bleibt unbekannt (`null`) und die vorhandenen Summen
+bleiben erhalten. Die Nachfüllmenge ist unbekannt, daher wird für dieses
+Intervall kein Verbrauch erfunden. Füllstandssensoren wie OilFox melden durch
+Temperatur oder Messrauschen gelegentlich einen leicht höheren Stand. Mit
+**Toleranz für Messsprünge** in Litern werden solche Anstiege bis zu diesem Wert
+ignoriert: Der Tag zählt 0 L und die bisherige Basis bleibt erhalten.
 
 ### Wasserzähler einrichten
 
@@ -65,7 +73,7 @@ und die vorhandene Öl-Instanz weiterverwenden. In der neuen Instanz:
    `verbrauchszaehler.1.water.statistic.AverageDay` verwenden.
    Bei **m³ → L** steht dort der Verbrauch in Litern; **1 m³ = 1000 L**.
    Auch die Öl-Instanz verwendet die gewählte Zieleinheit; die Nachfüllerkennung
-   rechnet intern weiterhin in der Quelleinheit.
+   rechnet intern in der Quelleinheit.
 
 Beim Aktivieren, Abschalten oder Wechseln der Zieleinheit werden die bereits
 gespeicherten Adapterwerte aller Jahre und deren Einheiten passend umgerechnet.
@@ -86,8 +94,7 @@ Die Wasserwerte liegen unter `verbrauchszaehler.<Instanz>.water`, mit derselben
 Struktur wie bei Öl. Beispielsweise enthält `water.statistic.AverageDay` den
 Verbrauch des Vortags. Beim Gesamtzähler wird die Zunahme berechnet,
 beim Füllstand die Abnahme: **1000 L → 900 L = 100 L Verbrauch**.
-Differenzen, Summen und Durchschnitte erhalten bis zu sechs Nachkommastellen;
-die Ölberechnung einschließlich Nachfüllerkennung bleibt unverändert.
+Differenzen, Summen und Durchschnitte erhalten bis zu sechs Nachkommastellen.
 
 Beim ersten Start wird der aktuelle Zählerstand als Ausgangswert übernommen.
 Bis zum ersten Lauf am nächsten Kalendertag bleiben die Verbrauchswerte `null`.
@@ -154,6 +161,9 @@ and the physical tank sensor still need a manual check before deployment.
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (proper0912) Oil: treat every rise of the tank level as a refill with unknown consumption, as the water level mode already does. Before, any rise was rounded up to a 500-litre refill, so a sensor rise of 59 L was counted as 441 L consumed and summer months reached several thousand litres. On such a day `calc.dayDiffValue` becomes `null` instead of keeping the previous day, for oil and water. The reading jump tolerance now also applies to oil. Existing wrong day, month and year values are not recalculated.
+
 ### 0.0.20 (2026-12-05)
 * (proper0912) Vis widget: on the first day after a month ends, the monthly view compares the full month with the previous year. Before, on March 1 after a leap year February was compared only up to the 28th, so the previous year's February 29 was left out.
 

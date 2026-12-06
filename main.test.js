@@ -299,13 +299,13 @@ describe("consumption adapter", () => {
 		assert.ok(!states.has("water.calc.outputUnit"));
 	});
 
-	it("keeps oil refill calibration and fractional output statistics in cubic metres", async () => {
+	it("keeps fractional oil output statistics in cubic metres", async () => {
 		Object.assign(adapter.config, { convert: true, convertunit: "m³" });
 		await run(new Date(2026, 10, 2, 0, 5), 1000);
-		await run(new Date(2026, 10, 3, 0, 5), 1490);
+		await run(new Date(2026, 10, 3, 0, 5), 990);
 		assert.equal(states.get("oil.statistic.AverageDay").val, 0.01);
-		assert.equal(states.get("oil.2026.calc.dayLastValue").val, 1.49);
-		await run(new Date(2026, 10, 4, 0, 5), 1470);
+		assert.equal(states.get("oil.2026.calc.dayLastValue").val, 0.99);
+		await run(new Date(2026, 10, 4, 0, 5), 970);
 		assert.equal(states.get("oil.statistic.AverageTwoDays").val, 0.015);
 		assert.equal(adapter.log.error.callCount, 0);
 	});
@@ -632,10 +632,36 @@ describe("consumption adapter", () => {
 		});
 	}
 
-	it("keeps the existing 500-litre refill calibration", async () => {
+	it("treats an oil level rise as a refill with unknown consumption instead of guessing 500-litre steps", async () => {
+		Object.assign(adapter.config, { month: true, year: true });
 		await run(new Date(2026, 9, 31, 0, 5));
-		await run(new Date(2026, 10, 1, 0, 5), 1490);
-		assert.equal(states.get("oil.2026.day.304.dayValue").val, 10);
+		// A 59-litre sensor rise was counted as 441 L and a 2300-litre refill as 210 L.
+		await run(new Date(2026, 10, 1, 0, 5), 1059);
+		assert.equal(states.get("oil.2026.month.10.31.dayValue").val, null);
+		assert.equal(states.get("oil.2026.month.10.monthValue").val, 0);
+		assert.equal(states.get("oil.2026.calc.dayLastValue").val, 1059);
+		await run(new Date(2026, 10, 2, 0, 5), 3290);
+		assert.equal(states.get("oil.2026.month.11.1.dayValue").val, null);
+		assert.equal(states.get("oil.2026.calc.dayLastValue").val, 3290);
+		await run(new Date(2026, 10, 3, 0, 5), 3280);
+		assert.equal(states.get("oil.2026.month.11.2.dayValue").val, 10);
+		assert.equal(states.get("oil.2026.month.11.monthValue").val, 10);
+		assert.equal(states.get("oil.2026.year.yearValue").val, 10);
+		await run(new Date(2026, 10, 4, 0, 5), 5000);
+		assert.equal(states.get("oil.2026.calc.dayDiffValue").val, null);
+		assert.equal(states.get("oil.2026.year.yearValue").val, 10);
+		assert.equal(adapter.log.warn.callCount, 3);
+	});
+
+	it("keeps the oil baseline for level rises within the tolerance", async () => {
+		adapter.config.tolerance = "60";
+		await run(new Date(2026, 9, 31, 0, 5));
+		await run(new Date(2026, 10, 1, 0, 5), 1059);
+		assert.equal(states.get("oil.2026.day.304.dayValue").val, 0);
+		assert.equal(states.get("oil.2026.calc.dayLastValue").val, 1000);
+		await run(new Date(2026, 10, 2, 0, 5), 990);
+		assert.equal(states.get("oil.2026.day.305.dayValue").val, 10);
+		assert.equal(adapter.log.warn.callCount, 0);
 	});
 
 	it("keeps fractional daily consumption", async () => {
@@ -767,12 +793,4 @@ describe("consumption adapter", () => {
 		await run(new Date(2026, 9, 31, 1, 5));
 		assert.ok(adapter.setObjectNotExistsAsync.callCount < 20);
 	});
-
-	for (let refill = 500; refill <= 10500; refill += 500) {
-		it(`preserves the existing ${refill}-litre refill threshold`, async () => {
-			await run(new Date(2026, 9, 31, 0, 5));
-			await run(new Date(2026, 10, 1, 0, 5), 1000 + refill + 99);
-			assert.equal(states.get("oil.2026.day.304.dayValue").val, 99);
-		});
-	}
 });

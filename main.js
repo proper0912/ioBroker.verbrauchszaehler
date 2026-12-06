@@ -260,11 +260,11 @@ async function main(adapter) {
 		adapter.log.info("Consumption baseline initialized; the first daily consumption is calculated after the next calendar day begins.");
 		writes.push([`${calcPath(config, year)}.dayLastValue`, source.val], [markerPath, key]);
 	} else if (!processed || processed < key) {
-		// Optical meter readers can jump back a few litres; keep the baseline so the dip is not counted twice later.
-		const jump = Number((waterMode === "level" ? source.val - baseline.val : baseline.val - source.val).toFixed(9));
-		const tolerance = config.medium === "water" ? Number(config.tolerance || 0) / (config.unit === "m³" ? 1000 : 1) : 0;
+		// Readers and tank sensors can jump back a few litres; keep the baseline so the dip is not counted twice later.
+		const jump = Number((falling(config) ? source.val - baseline.val : baseline.val - source.val).toFixed(9));
+		const tolerance = Number(config.tolerance || 0) / (config.unit === "m³" ? 1000 : 1);
 		const reading = jump > 0 && jump <= tolerance ? baseline.val : source.val;
-		if (reading !== source.val) adapter.log.info(`Water reading jump of ${jump} ${config.unit} is within the tolerance; keeping the baseline.`);
+		if (reading !== source.val) adapter.log.info(`Reading jump of ${jump} ${config.unit} is within the tolerance; keeping the baseline.`);
 		writes.push(...await calcValue(adapter, yesterday, baseline.val, reading));
 		writes.push([`${calcPath(config, year)}.dayLastValue`, reading], [markerPath, key]);
 	} else {
@@ -282,10 +282,9 @@ async function main(adapter) {
 }
 
 
-function oilConsumption(a, b) {
-	// Rises are refills, rounded up to the next 500-litre step (+100 L slack) up to 10500 L.
-	if (a > b && a - b < 10600) b += 500 * Math.max(1, Math.floor((a - b - 100) / 500) + 1);
-	return Math.abs(a - b);
+// Oil tanks and water tanks report a falling level; water counters report a rising total.
+function falling(config) {
+	return config.medium === "oil" || config.waterMode === "level";
 }
 
 
@@ -299,8 +298,11 @@ async function applyPending(adapter, serialized) {
 		if (id === "year") return Number.isInteger(value) && value >= 1000 && value <= 9999;
 		if (id === "water.calc.mode" && adapter.config.medium === "water") return ["counter", "level"].includes(value);
 		if (id === `${adapter.config.medium}.calc.lastProcessedDate`) return isDateKey(value);
-		if (!id.startsWith(`${adapter.config.medium}.`) || !Number.isFinite(value)) return false;
+		if (!id.startsWith(`${adapter.config.medium}.`)) return false;
 		const relative = id.slice(adapter.config.medium.length + 1);
+		// Only the daily difference may become unknown; totals must stay numeric.
+		if (value === null) return /^(?:\d{4}\.)?calc\.dayDiffValue$/.test(relative);
+		if (!Number.isFinite(value)) return false;
 		return [
 			/^(?:\d{4}\.)?calc\.(?:day|week|month|year)(?:Last|Diff)Value$/,
 			/^\d{4}\.day\.\d{1,3}\.dayValue$/,
@@ -312,7 +314,7 @@ async function applyPending(adapter, serialized) {
 		throw new Error("Invalid pending consumption calculation; refusing to overwrite states");
 	}
 	for (const [id, value] of writes) {
-		await ensureState(adapter, id, typeof value);
+		await ensureState(adapter, id, value === null ? "number" : typeof value);
 		await write(adapter, id, value);
 	}
 	await write(adapter, path, "");
@@ -324,13 +326,13 @@ function consumptionPrecision(config, value) {
 
 async function calcValue(adapter, date, previous, current) {
 	const config = adapter.config;
-	const level = config.waterMode === "level";
-	if (config.medium === "water" && (level ? current > previous : current < previous)) {
-		adapter.log.warn(`Water ${level ? "level increased (refill)" : "meter reading decreased"}; resetting the baseline. Consumption for ${dateKey(date)} is unknown.`);
-		return [];
+	const level = falling(config);
+	// The refill amount is unknown, so consumption across a refill cannot be reconstructed.
+	if (level ? current > previous : current < previous) {
+		adapter.log.warn(`${config.medium === "oil" ? "Oil" : "Water"} ${level ? "level increased (refill)" : "meter reading decreased"}; resetting the baseline. Consumption for ${dateKey(date)} is unknown.`);
+		return [[`${calcPath(config, date.getFullYear())}.dayDiffValue`, null]];
 	}
-	const value = config.medium === "water"
-		? consumptionPrecision(config, level ? previous - current : current - previous) : oilConsumption(current, previous);
+	const value = consumptionPrecision(config, level ? previous - current : current - previous);
 	const root = `${config.medium}.${date.getFullYear()}`;
 	const writes = [[`${calcPath(config, date.getFullYear())}.dayDiffValue`, value]];
 	if (config.day) writes.push([dayPath(config, date), value]);
