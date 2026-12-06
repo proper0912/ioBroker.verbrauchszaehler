@@ -12,7 +12,7 @@ function startAdapter(options = {}) {
 				if (adapter.config.medium === "water" && adapter.config.waterMode
 					&& !["counter", "level"].includes(adapter.config.waterMode)) throw new Error("Select water counter or level mode");
 				const tolerance = Number(adapter.config.tolerance || 0);
-				if (!Number.isFinite(tolerance) || tolerance < 0) throw new Error("Configure a water tolerance of zero or more litres");
+				if (!Number.isFinite(tolerance) || tolerance < 0) throw new Error("Configure a reading jump tolerance of zero or more litres");
 				if (!adapter.config.triggerID || !["oil", "water"].includes(adapter.config.medium)) {
 					throw new Error("Configure a triggerID and the medium oil or water");
 				}

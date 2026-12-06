@@ -161,7 +161,7 @@ and the physical tank sensor still need a manual check before deployment.
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.0.21 (2026-12-06)
 * (proper0912) Oil: treat every rise of the tank level as a refill with unknown consumption, as the water level mode already does. Before, any rise was rounded up to a 500-litre refill, so a sensor rise of 59 L was counted as 441 L consumed and summer months reached several thousand litres. On such a day `calc.dayDiffValue` becomes `null` instead of keeping the previous day, for oil and water. The reading jump tolerance now also applies to oil. Existing wrong day, month and year values are not recalculated.
 
 ### 0.0.20 (2026-12-05)
